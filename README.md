@@ -10,6 +10,20 @@ RC9 restores the previous 3D Secure request behaviour. The configured Processor 
 
 This is a release candidate. Test the merchant's checkout after updating. Test-store acceptance does not establish production acquirer routing or live settlement.
 
+## Apple Pay domain verification
+
+Download the [Apple Pay verification file](.well-known/apple-developer-merchantid-domain-association) using GitHub's **Download raw file** button, or [open the raw file directly](https://raw.githubusercontent.com/edge-plus-png/WooCommerce/main/.well-known/apple-developer-merchantid-domain-association).
+
+1. Upload the file, unchanged and with no `.txt` extension, to the website's document root under `.well-known/apple-developer-merchantid-domain-association`. This is a website file, separate from the WordPress plugin installation.
+2. Confirm the exact checkout hostname serves it publicly over HTTPS. For the MowersUK test site, the URL is `https://mowersuk.purenetdesign.com/.well-known/apple-developer-merchantid-domain-association`.
+3. In that merchant's **NMI Merchant Portal → Settings → Apple Pay**, add and verify the exact checkout domain in **Allowed Domains**. Register any other checkout hostname separately using the portal's instructions.
+
+Adding the file to this repository does not upload it to the merchant's website or register its domain. Check the current verification file offered in the merchant portal when setting up Apple Pay; if NMI supplies a different file, use that file unchanged.
+
+File provenance: retrieved on 27 November 2026 from the [edge+ NMI gateway](https://edge-plus.transactiongateway.com/.well-known/apple-developer-merchantid-domain-association), with identical bytes also served by [secure.nmi.com](https://secure.nmi.com/.well-known/apple-developer-merchantid-domain-association). The provider identifier matches the file currently hosted on shop-edge.uk. SHA-256: `6e6bea7f8889670155ec616394f08cff3c782e170f76db38c89ffdfe19107d51`.
+
+See [NMI's Payment Component Apple Pay setup instructions](https://docs.nmi.com/docs/payment-component).
+
 ## Requirements and source
 
 WordPress 6.8+, WooCommerce 10.0+, PHP 8.2+ and HTTPS. NMI merchant credentials are configured in WooCommerce; no merchant credentials are included here.
