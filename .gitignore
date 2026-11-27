@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.playwright-cli/
+test-results/
+playwright-report/
+.env
+.env.*
