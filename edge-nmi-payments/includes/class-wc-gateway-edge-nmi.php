@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
+require_once __DIR__ . '/class-edge-nmi-verification.php';
+
 class WC_Gateway_Edge_NMI extends WC_Payment_Gateway {
   const MAX_ENDPOINT_BODY_BYTES = 65536;
   const WEBHOOK_EVENT_PATTERN = '/^transaction\.(sale|auth|capture|void|refund)\.(success|failure|unknown)$/';
@@ -763,6 +765,7 @@ CSS;
         <h3 style="margin:0;">edge+ Payment Summary</h3>
         <a class="button" href="<?php echo esc_url($download_url); ?>">Download Support Bundle</a>
       </div>
+      <?php Edge_NMI_Verification::render_details($order); ?>
       <table class="widefat striped" style="max-width:920px;margin-top:12px;">
         <tbody>
           <tr>
@@ -1481,6 +1484,7 @@ CSS;
       $order->update_meta_data('_edge_nmi_last_transaction_type', $transaction_type);
       $order->update_meta_data('_edge_nmi_last_submitted_amount', $sale_amount);
       $order->update_meta_data('_edge_nmi_last_submitted_currency', $sale_currency);
+      Edge_NMI_Verification::begin_attempt($order, $trace_id, $transaction_type, $body, $three_ds_enabled);
       $order->save();
 
       $auth_timeout = (int) $this->get_option('auth_timeout_seconds', '45');
@@ -1611,6 +1615,8 @@ CSS;
       $text         = (string) ($result['responsetext'] ?? 'Payment failed.');
       $trans_id     = (string) ($result['transactionid'] ?? '');
       $auth_code    = (string) ($result['authcode'] ?? '');
+
+      Edge_NMI_Verification::record_response($order, $trace_id, $result);
 
       if ($trans_id !== '') {
         $attempt['transaction_id'] = $trans_id;
@@ -3327,6 +3333,7 @@ CSS;
       'payment_source' => (string) $order->get_meta('_edge_nmi_payment_source', true),
       'wallet_type' => (string) $order->get_meta('_edge_nmi_wallet_type', true),
       'stock_check_required' => (string) $order->get_meta('_edge_nmi_stock_check_required', true),
+      'verification_checks' => $order->get_meta(Edge_NMI_Verification::META_KEY, true),
       'capture_in_flight' => (string) $order->get_meta('_edge_nmi_capture_in_flight', true),
       'followup_state' => (string) $order->get_meta('_edge_nmi_followup_state', true),
       'followup_action' => (string) $order->get_meta('_edge_nmi_followup_action', true),

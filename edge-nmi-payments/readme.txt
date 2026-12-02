@@ -4,7 +4,7 @@ Requires at least: 6.8
 Tested up to: 7.1.3
 Requires PHP: 8.2
 Requires Plugins: woocommerce
-Stable tag: 1.1.1-rc9
+Stable tag: 1.1.1-rc10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 10.0
@@ -13,6 +13,15 @@ WC tested up to: 11.2.1
 NMI card payments with 3D Secure, authorization, capture, void and refunds.
 
 == Description ==
+
+Order lists and order details show security-code (C), postcode (P), address (A)
+and 3DS checks. AVS/CVV results are saved per submitted auth/sale attempt even
+with debug logging off. A green match means that specific check matched; it is
+not a payment approval, capture confirmation or guarantee against fraud.
+Browser-reported 3DS results are labelled separately from NMI-response results.
+Missing, unsupported and ambiguous results remain neutral. Earlier orders without
+saved verification results show Not recorded; no background gateway lookup is run.
+Capture, void and refund requests do not replace the original verification checks.
 
 Supports classic card checkout, Apple Pay and Google Pay, and a Checkout Block
 card integration. Wallets require an eligible device and a configured NMI merchant
@@ -79,6 +88,12 @@ settings. Complete the supported-version matrix and an approved low-value live
 sale plus refund/void for your merchant and store before accepting customer payments.
 
 == Changelog ==
+
+= 1.1.1-rc10 =
+* Adds payment-check indicators to legacy and HPOS order lists and order details.
+* Records original NMI AVS/CVV results independently of debug logging; labels the
+  source of 3DS evidence and leaves missing/unavailable results neutral.
+* Payment requests, approval rules, 3DS, processor routing and reversals are unchanged.
 
 = 1.1.1-rc9 =
 * Restore the established Gateway.js 3DS request without injecting the financial Processor ID. Configured processor_id remains on sale, authorization, capture, void and refund requests.

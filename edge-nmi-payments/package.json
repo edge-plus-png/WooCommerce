@@ -1,11 +1,11 @@
 {
   "name": "edge-nmi-payments",
-  "version": "1.1.1-rc9",
+  "version": "1.1.1-rc10",
   "description": "",
   "main": "index.js",
   "scripts": {
     "build": "vite build",
-    "test": "npm run test:lean-checkout && npm run test:state-omission && npm run test:challenge-timeout && npm run test:processing-recovery && npm run test:checkout-ux && npm run test:webhook-self-test && npm run test:three-ds-evidence && npm run test:responsibility",
+    "test": "npm run test:lean-checkout && npm run test:state-omission && npm run test:challenge-timeout && npm run test:processing-recovery && npm run test:checkout-ux && npm run test:webhook-self-test && npm run test:three-ds-evidence && npm run test:responsibility && npm run test:verification",
     "test:lean-checkout": "node tests/static/lean-checkout.test.mjs",
     "test:state-omission": "node tests/static/state-omission.test.mjs",
     "test:challenge-timeout": "node tests/static/challenge-timeout.test.mjs",
@@ -17,7 +17,8 @@
     "test:responsibility": "php tests/php/responsibility.test.php",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "test:verification": "php tests/php/verification.test.php"
   },
   "keywords": [],
   "author": "",
