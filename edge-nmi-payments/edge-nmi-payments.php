@@ -2,7 +2,7 @@
 /**
  * Plugin Name: edge+ NMI Payments
  * Description: Edge NMI WooCommerce gateway
- * Version: 1.1.1-rc9
+ * Version: 1.1.1-rc10
  * Author: edge+
  * Requires at least: 6.8
  * Requires PHP: 8.2
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-define('EDGE_NMI_PLUGIN_VERSION', '1.1.1-rc9');
+define('EDGE_NMI_PLUGIN_VERSION', '1.1.1-rc10');
 
 add_action('before_woocommerce_init', function () {
   if (class_exists('Automattic\\WooCommerce\\Utilities\\FeaturesUtil')) {
@@ -62,6 +62,7 @@ add_action('plugins_loaded', function () {
   }
 
   require_once __DIR__ . '/includes/class-wc-gateway-edge-nmi.php';
+  Edge_NMI_Verification::register();
 
   add_filter('woocommerce_payment_gateways', function ($methods) {
     $methods[] = 'WC_Gateway_Edge_NMI';

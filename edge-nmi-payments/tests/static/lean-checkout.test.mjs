@@ -7,7 +7,7 @@ const settings = gateway.slice(gateway.indexOf("public function init_form_fields
 const paymentFields = gateway.slice(gateway.indexOf("public function payment_fields()"), gateway.indexOf("public function payment_scripts()"));
 const paymentHandler = gateway.slice(gateway.indexOf("public function process_payment("), gateway.indexOf("public function handle_beacon("));
 
-assert.match(entry, /Version: 1\.1\.1-rc9\s/);
+assert.match(entry, /Version: 1\.1\.1-rc10\s/);
 assert.doesNotMatch(settings, /honeypot|anti_card_testing|decline_pattern|checkout_attempt_limit|checkout_failure_threshold/);
 assert.doesNotMatch(paymentFields, /edge_nmi_company|honeypot/);
 assert.doesNotMatch(paymentHandler, /honeypot|decline_pattern|guard_fingerprints|checkout_attempt_limit|checkout_lockout/);

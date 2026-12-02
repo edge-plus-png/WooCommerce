@@ -1,0 +1,13 @@
+.column-edge_nmi_verification { width: 160px; }
+.edge-nmi-checks { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.edge-nmi-check { display: inline-block; padding: 3px 7px; border: 1px solid; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.edge-nmi-check--match { color: #155e27; background: #edf7ef; border-color: #79ad87; }
+.edge-nmi-check--mismatch { color: #9c1e1e; background: #fff0f0; border-color: #d68b8b; }
+.edge-nmi-check--unknown { color: #50575e; background: #f0f0f1; border-color: #a7aaad; }
+.edge-nmi-check--attention { color: #684c00; background: #fff8dc; border-color: #bca45d; }
+.edge-nmi-check--reported { color: #135e96; background: #eef6fc; border-color: #72a4c9; }
+.edge-nmi-check-details { margin: 16px 0; max-width: 920px; }
+.edge-nmi-check-details h4 { margin: 0 0 8px; }
+.edge-nmi-check-details p, .edge-nmi-check-details li { color: #50575e; }
+.edge-nmi-check-details summary { cursor: pointer; }
+@media screen and (max-width: 782px) { .column-edge_nmi_verification { width: auto; } }

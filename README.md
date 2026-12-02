@@ -1,14 +1,20 @@
 # edge+ NMI Payments for WooCommerce
 
-## Install RC9
+## Install RC10
 
-Download **[edge-nmi-payments-1.1.1-rc9.zip](https://github.com/edge-plus-png/WooCommerce/releases/download/v1.1.1-rc9/edge-nmi-payments-1.1.1-rc9.zip)** from the [RC9 release](https://github.com/edge-plus-png/WooCommerce/releases/tag/v1.1.1-rc9).
+Download **[edge-nmi-payments-1.1.1-rc10.zip](https://github.com/edge-plus-png/WooCommerce/releases/download/v1.1.1-rc10/edge-nmi-payments-1.1.1-rc10.zip)** from the [RC10 release](https://github.com/edge-plus-png/WooCommerce/releases/tag/v1.1.1-rc10).
 
 In WordPress, open **Plugins → Add New → Upload Plugin**, select the ZIP, and choose **Replace current with uploaded** when updating an existing installation. Use the named installable ZIP rather than GitHub's automatically generated source archives.
 
 RC9 restores the previous 3D Secure request behaviour. The configured Processor ID remains on server-side payment, capture, void and refund requests; it is no longer injected into the browser's 3DS request. Keep the merchant's intended financial Processor ID configured and leave 3DS enabled.
 
 This is a release candidate. Test the merchant's checkout after updating. Test-store acceptance does not establish production acquirer routing or live settlement.
+
+## Order verification checks
+
+RC10 adds **C** (security code), **P** (postcode), **A** (address) and **3DS** indicators to the WooCommerce order list and order details, for legacy order storage and HPOS. Original auth/sale response codes are saved per order with debug logging off. Missing, unsupported and ambiguous results stay neutral. Browser-reported 3DS evidence is labelled separately from verification returned by NMI. Payment approval is separate from these individual checks.
+
+Older orders without saved results show **Not recorded**. There is no automatic gateway lookup or historical backfill, and captures/refunds/voids leave the original verification evidence intact. This feature does not change payment requests, routing, 3DS or approval rules. RC9 remains available in the release history.
 
 ## Apple Pay domain verification
 
